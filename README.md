@@ -13,9 +13,23 @@ Edit the clearly marked placeholders in the files under `site/`:
 - `registry.html`: registry links and gift preferences
 - `music.html`: performance and song requests
 - `rsvp.html`: RSVP deadline and contact details
-- `script.js`: set `rsvpEmail` to an email address that should receive replies
+- `config.js`: set `rsvpEmail` to the email address that should receive RSVPs
 
 The RSVP form opens the guest's email app with their response filled in. GitHub Pages is static hosting, so it cannot receive form submissions on its own.
+
+## Repository layout
+
+```
+.github/workflows/deploy.yml   GitHub Actions workflow that publishes the site
+site/                          Everything that gets published
+README.md                      This file (not published)
+```
+
+Keep `.github/` at the top level of the repository. GitHub only runs workflows from there.
+
+## Preview locally
+
+Run `python3 -m http.server --directory site 8000` and open http://localhost:8000.
 
 ## Publish with GitHub Pages
 
@@ -24,3 +38,5 @@ The RSVP form opens the guest's email app with their response filled in. GitHub 
 3. After the workflow finishes, find the live URL in **Settings → Pages**.
 
 The workflow publishes the contents of `site/`. Update the pages and push again to publish changes.
+
+If you'd rather use a custom domain, add it under **Settings → Pages → Custom domain**. All links in the site are relative, so it works both at `username.github.io/repo-name/` and at a custom domain.

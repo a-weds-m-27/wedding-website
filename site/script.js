@@ -9,10 +9,15 @@ if (menuButton && navigation) {
   });
 }
 
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
+// GitHub Pages serves "/repo/", "/repo/about" and "/repo/about.html" for the same pages,
+// so compare page names without the ".html" extension.
+const pageName = (path) => (path.split("/").pop() || "index").replace(/\.html$/, "");
+const currentPage = pageName(window.location.pathname);
 document.querySelectorAll(".site-nav a").forEach((link) => {
-  if (link.getAttribute("href") === currentPage) {
+  if (pageName(link.getAttribute("href")) === currentPage) {
     link.setAttribute("aria-current", "page");
+  } else {
+    link.removeAttribute("aria-current");
   }
 });
 
