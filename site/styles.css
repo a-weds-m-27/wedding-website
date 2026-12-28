@@ -149,6 +149,38 @@ code { padding: 2px 4px; background: #ebe8df; font-size: 11px; }
 .corner-left { left: 0; transform: scaleY(-1); }
 .corner-right { right: 0; transform: scale(-1); }
 
+/* RSVP page: a framed invitation inside a floral page border. */
+.rsvp-main { position: relative; overflow: hidden; padding: 120px 110px 150px; background: linear-gradient(#faeeea, #f4dcd7 50%, #f0d2cd); }
+.home .rsvp-main > .edge { position: absolute; }
+.home .vine { position: absolute; top: 0; bottom: 0; width: 68px; background: url("images/art/vine.svg") 0 0 / 68px auto repeat-y; opacity: .8; }
+.vine-left { left: 12px; }
+.vine-right { right: 12px; transform: scaleX(-1); }
+.home .rsvp-corner { position: absolute; width: clamp(200px, 21vw, 310px); }
+.corner-tl { top: 0; left: 0; }
+.corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+.corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.corner-br { right: 0; bottom: 0; transform: scale(-1); }
+.home .rsvp-main > .lantern { position: absolute; }
+.lantern-e { top: 0; left: 15%; width: 96px; }
+.lantern-f { top: -70px; right: 15%; width: 84px; animation-delay: -3s; }
+.invitation { z-index: 1; max-width: 720px; margin: 0 auto; padding: 14px clamp(0px, 3vw, 34px) 20px; border: 60px solid transparent; border-image: url("images/art/frame.svg") 70 fill / 60px stretch; text-align: center; }
+.monogram { display: grid; width: 104px; height: 104px; margin: -22px auto 18px; place-items: center; grid-auto-flow: column; justify-content: center; gap: 5px; border: 1px solid var(--gold); outline: 1px solid #e6c988; outline-offset: 4px; border-radius: 50%; color: var(--green-dark); font-family: var(--serif); font-size: 27px; }
+.monogram span { color: var(--rose-deep); font-size: 20px; font-style: italic; }
+.invitation h1 { margin-bottom: 12px; font-size: clamp(42px, 5.4vw, 66px); }
+.invitation .divider { margin: 0 auto 14px; max-width: 100%; }
+.invitation-copy { max-width: 440px; margin: 0 auto 12px; color: #5b4a45; font-size: 14px; }
+.invitation form { gap: 6px; text-align: left; }
+.invitation input, .invitation select, .invitation textarea { border: 0; border-bottom: 1px solid #a67c34; background: rgba(244, 220, 215, .3); }
+.invitation .rsvp-event { margin-top: 30px; padding: 0 0 6px; border: 0; border-top: 1px solid var(--gold); }
+.invitation .rsvp-event legend { margin: 0 auto; padding: 0 18px; color: var(--event); font-size: 27px; line-height: 1.2; text-align: center; }
+.invitation legend img { display: block; width: 62px; height: 62px; margin: 0 auto 4px; }
+.invitation .rsvp-event > p { margin: 2px 0 6px; color: #5b4a45; font-size: 13px; text-align: center; }
+.rsvp-haldi { --event: #9a4a06; }
+.rsvp-wedding { --event: #8f0f1b; }
+.rsvp-sangeet { --event: #6f1c42; }
+.invitation form .button { justify-self: center; margin-top: 24px; }
+.invitation .form-status { text-align: center; }
+
 /* Events page: full-width sections, each with its own palette. */
 .events-hero { padding-bottom: 60px; }
 .event { position: relative; overflow: hidden; padding: 130px 6vw 110px; background: var(--fill); color: var(--text); }
@@ -187,10 +219,18 @@ code { padding: 2px 4px; background: #ebe8df; font-size: 11px; }
   .hero, .event-inner, .event-wedding .event-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3vw; }
   .home h1 { font-size: 6.6vw; }
   .hero-floral { width: 130px; }
-  .hero .lantern { display: none; }
+  .hero .lantern, .rsvp-main .lantern { display: none; }
 }
 
 @media (max-width: 860px) {
+  .rsvp-main { padding: 150px 34px 130px; }
+  .home .vine { width: 30px; background-size: 30px auto; }
+  .vine-left { left: 2px; }
+  .vine-right { right: 2px; }
+  .home .rsvp-corner { width: 150px; }
+  .lantern-e { top: -140px; left: 36%; width: 70px; }
+  .lantern-f { top: -115px; right: 36%; width: 62px; }
+  .invitation { padding: 10px 0 14px; border-width: 34px; border-image-width: 34px; }
   .hero { padding: 120px 6vw 84px; grid-template-columns: 1fr; gap: 34px; }
   .hero-couple { width: min(100%, 440px); margin: 0 auto; }
   .hero-floral { width: 150px; }

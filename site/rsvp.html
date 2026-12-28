@@ -11,7 +11,7 @@
     <script src="config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="home rsvp-page">
     <header class="site-header">
       <a class="wordmark" href="index.html">Ayushi &amp; Mudit <span>—</span> Our Wedding</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -26,24 +26,32 @@
         <a href="about.html">Our story</a>
       </nav>
     </header>
-    <main class="page-main">
-      <section class="page-hero">
+    <main class="rsvp-main">
+      <div class="edge edge-cream" aria-hidden="true"></div>
+      <div class="vine vine-left" aria-hidden="true"></div>
+      <div class="vine vine-right" aria-hidden="true"></div>
+      <img class="rsvp-corner corner-tl" src="images/art/floral-corner.svg" width="420" height="420" alt="">
+      <img class="rsvp-corner corner-tr" src="images/art/floral-corner.svg" width="420" height="420" alt="">
+      <img class="rsvp-corner corner-bl" src="images/art/floral-corner.svg" width="420" height="420" alt="">
+      <img class="rsvp-corner corner-br" src="images/art/floral-corner.svg" width="420" height="420" alt="">
+      <img class="lantern lantern-e" src="images/art/lantern.svg" width="170" height="620" alt="">
+      <img class="lantern lantern-f" src="images/art/lantern.svg" width="170" height="620" alt="">
+      <div class="edge edge-cream edge-up" aria-hidden="true"></div>
+
+      <section class="invitation">
+        <p class="monogram" aria-hidden="true">A <span>&amp;</span> M</p>
         <p class="eyebrow">Please reply by February 14, 2027</p>
         <h1>Will you <em>join us?</em></h1>
-        <p>We'd be so happy to celebrate with you at <a href="venue.html">Backroom Brewery</a>,<br>150 Ridgemont Rd, Middletown, VA 22645.<br><a href="events.html">See all three events</a></p>
-      </section>
-
-      <section class="content-card">
-        <p class="eyebrow">Kindly respond</p>
-        <h2>Save your <em>seat.</em></h2>
-        <p>Let us know which events you can make. Your email app will open with your RSVP ready to send.</p>
+        <img class="divider" src="images/art/divider.svg" width="400" height="60" alt="">
+        <p class="invitation-copy">We'd be so happy to celebrate with you at <a href="venue.html">Backroom Brewery</a>, 150 Ridgemont Rd, Middletown, VA 22645. <a href="events.html">See all three events</a></p>
+        <p class="invitation-copy">Let us know which events you can make. Your email app will open with your RSVP ready to send.</p>
         <!-- Set the address that receives RSVPs in config.js. This static site does not store or send responses. -->
         <form id="rsvp-form">
           <label for="guest-name">Your name</label>
           <input id="guest-name" name="name" autocomplete="name" required>
 
-          <fieldset class="rsvp-event" data-event="Haldi">
-            <legend>Haldi</legend>
+          <fieldset class="rsvp-event rsvp-haldi" data-event="Haldi">
+            <legend><img src="images/art/icon-haldi.svg" width="100" height="100" alt="">Haldi</legend>
             <p class="label-hint">Sat, April 17 · 11:00 AM · Aldie, VA</p>
             <div class="rsvp-fields">
               <div>
@@ -61,8 +69,8 @@
             </div>
           </fieldset>
 
-          <fieldset class="rsvp-event" data-event="Wedding ceremony">
-            <legend>Wedding ceremony</legend>
+          <fieldset class="rsvp-event rsvp-wedding" data-event="Wedding ceremony">
+            <legend><img src="images/art/icon-wedding.svg" width="100" height="100" alt="">Wedding ceremony</legend>
             <p class="label-hint">Sun, April 18 · 10:00 AM · Backroom Brewery</p>
             <div class="rsvp-fields">
               <div>
@@ -80,8 +88,8 @@
             </div>
           </fieldset>
 
-          <fieldset class="rsvp-event" data-event="Sangeet night">
-            <legend>Sangeet night</legend>
+          <fieldset class="rsvp-event rsvp-sangeet" data-event="Sangeet night">
+            <legend><img src="images/art/icon-sangeet.svg" width="100" height="100" alt="">Sangeet night</legend>
             <p class="label-hint">Sun, April 18 · 6:30 PM · Backroom Brewery</p>
             <div class="rsvp-fields">
               <div>
