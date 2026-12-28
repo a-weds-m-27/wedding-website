@@ -23,6 +23,21 @@ document.querySelectorAll(".site-nav a").forEach((link) => {
 
 const rsvpForm = document.querySelector("#rsvp-form");
 if (rsvpForm) {
+  const events = [...rsvpForm.querySelectorAll("[data-event]")].map((group) => ({
+    name: group.dataset.event,
+    attendance: group.querySelector("select"),
+    guests: group.querySelector("input"),
+  }));
+  const isDeclined = ({ attendance }) => attendance.value === "Regretfully declines";
+
+  // A guest count only applies to events the guest is attending.
+  const updateGuestFields = () => events.forEach((item) => {
+    item.guests.disabled = isDeclined(item);
+  });
+  events.forEach(({ attendance }) => attendance.addEventListener("change", updateGuestFields));
+  // Browsers can restore earlier answers when a guest returns to the page.
+  window.addEventListener("pageshow", updateGuestFields);
+
   rsvpForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const status = document.querySelector("#rsvp-status");
@@ -38,8 +53,13 @@ if (rsvpForm) {
     const body = encodeURIComponent(
       [
         `Name: ${formData.get("name")}`,
-        `Attendance: ${formData.get("attendance")}`,
-        `Number of guests: ${formData.get("guests")}`,
+        "",
+        ...events.map((item) =>
+          isDeclined(item)
+            ? `${item.name}: ${item.attendance.value}`
+            : `${item.name}: ${item.attendance.value} (guests: ${item.guests.value})`,
+        ),
+        "",
         `Dietary needs or notes: ${formData.get("notes") || "None"}`,
       ].join("\n"),
     );

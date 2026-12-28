@@ -76,6 +76,14 @@ h2 { margin-bottom: 19px; font-size: clamp(36px, 5vw, 54px); letter-spacing: -.0
 .content-card { margin-bottom: 23px; padding: clamp(25px, 5vw, 46px); border: 1px solid var(--line); background: rgba(255,255,255,.38); }
 .content-card h2 { font-size: clamp(31px, 4vw, 42px); }
 .content-card > p:not(.eyebrow) { color: #55574f; font-size: 14px; }
+.content-card address { margin-bottom: 16px; color: #55574f; font-size: 14px; font-style: normal; }
+.venue-photo { display: block; width: 100%; margin-bottom: 23px; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 85%; }
+.venue-banner { display: block; width: 100%; height: clamp(260px, 42vw, 520px); object-fit: cover; object-position: 50% 80%; }
+.photo-grid { display: grid; margin: 28px 0 16px; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.photo-grid figure { margin: 0; }
+.photo-grid figure:first-child { grid-column: 1 / -1; }
+.photo-grid img { display: block; width: 100%; }
+.photo-grid figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; }
 .story-pair { display: grid; margin-top: 30px; grid-template-columns: repeat(2, 1fr); gap: 30px; }
 .story-pair article { padding-top: 18px; border-top: 1px solid var(--line); }
 .story-pair p, .registry-item p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
@@ -87,12 +95,36 @@ form { display: grid; margin-top: 25px; gap: 9px; }
 form label { margin-top: 10px; font-size: 12px; font-weight: 600; }
 .label-hint { color: var(--muted); font-weight: 400; }
 input, select, textarea { width: 100%; border: 1px solid #cbc9bf; border-radius: 2px; padding: 11px 12px; background: #fffefa; color: var(--ink); font: inherit; font-size: 14px; }
+input:disabled { opacity: .45; cursor: not-allowed; }
+.rsvp-event { min-width: 0; margin: 16px 0 0; padding: 8px 20px 20px; border: 1px solid var(--line); }
+.rsvp-event legend { padding: 0 8px; margin-left: -8px; font-family: var(--serif); font-size: 21px; }
+.rsvp-event > p { margin: 0; font-size: 12px; }
+.rsvp-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.rsvp-fields label { display: block; margin-bottom: 6px; }
 textarea { resize: vertical; }
 form .button { justify-self: start; margin-top: 13px; }
 .form-status { min-height: 1.5em; margin: 0; color: var(--green-dark); font-size: 12px; }
 code { padding: 2px 4px; background: #ebe8df; font-size: 11px; }
 
-@media (max-width: 850px) {
+.schedule-item small { display: block; color: var(--muted); font-family: var(--sans); font-size: 12px; }
+.schedule-more { margin: 22px 0 0; }
+
+/* Event cards: each event sets its own palette. */
+.event-card { position: relative; overflow: hidden; margin-bottom: 28px; padding: 66px clamp(25px, 5vw, 46px) 44px; border: 1px solid var(--trim); outline: 1px solid var(--trim); outline-offset: -9px; background: var(--card); color: var(--text); text-align: center; }
+.event-card::before { position: absolute; top: 9px; right: 9px; left: 9px; height: 18px; background: radial-gradient(circle at 50% 0, var(--garland-a) 0 14px, transparent 15px) 0 0 / 64px 18px, radial-gradient(circle at 50% 0, var(--garland-b) 0 14px, transparent 15px) 32px 0 / 64px 18px; content: ""; }
+.event-card .eyebrow { color: var(--accent); }
+.event-card h2 { color: var(--title); }
+.event-copy { max-width: 440px; margin: 0 auto 28px; font-size: 15px; }
+.event-details { display: grid; margin: 0 0 24px; padding: 22px 0; grid-template-columns: repeat(2, 1fr); gap: 20px; border-top: 1px solid var(--trim); border-bottom: 1px solid var(--trim); }
+.event-details dt { margin-bottom: 6px; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.event-details dd { margin: 0; font-size: 15px; }
+.event-link { color: var(--title); font-size: 13px; text-underline-offset: 4px; }
+.event-card a:focus-visible { outline-color: currentColor; }
+.event-haldi { --card: linear-gradient(160deg, #ffe27a, #fbbf2d 60%, #f79a2e); --text: #2f3d14; --title: #24501f; --accent: #24501f; --trim: #3f7a34; --garland-a: #e8650a; --garland-b: #3f7a34; }
+.event-wedding { --card: linear-gradient(160deg, #920f1b, #6b0710); --text: #f7e3ae; --title: #f0c75e; --accent: #f0c75e; --trim: #d4a437; --garland-a: #d4a437; --garland-b: #f0d58a; }
+.event-sangeet { --card: linear-gradient(160deg, #4a0a28, #651238 60%, #7d2149); --text: #fbdde4; --title: #ecc265; --accent: #f3a9bb; --trim: #cf9f45; --garland-a: #e58aa2; --garland-b: #cf9f45; }
+
+@media (max-width: 960px) {
   .site-header { position: relative; min-height: 70px; flex-wrap: wrap; }
   .menu-toggle { display: block; }
   .site-nav { display: none; width: 100%; padding: 4px 0 8px; flex-direction: column; align-items: stretch; gap: 0; }
@@ -103,7 +135,7 @@ code { padding: 2px 4px; background: #ebe8df; font-size: 11px; }
 @media (max-width: 540px) {
   .hero { min-height: 500px; }
   .hero-date { font-size: 10px; }
-  .detail-grid, .story-pair { grid-template-columns: 1fr; }
+  .detail-grid, .story-pair, .photo-grid, .event-details, .rsvp-fields { grid-template-columns: 1fr; }
   .detail-card { min-height: 180px; }
   .schedule-item { grid-template-columns: 92px 1fr; gap: 12px; }
   .schedule-item span { font-size: 16px; }

@@ -8,6 +8,7 @@ Edit the clearly marked placeholders in the files under `site/`:
 
 - `index.html`: names, date, ceremony details, and event schedule
 - `about.html`: your story and introduction
+- `events.html`: Haldi, wedding ceremony, and Sangeet dates, times, and locations
 - `venue.html`: venue address, directions, and travel details
 - `attire.html`: dress code and weather notes
 - `registry.html`: registry links and gift preferences
